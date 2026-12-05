@@ -1,0 +1,41 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# virtual environments
+/.venv/
+/venv/
+/env/
+
+# python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# packaging / build
+/build/
+/dist/
+*.egg-info/
+.eggs/
+
+# testing
+/.pytest_cache/
+/.coverage
+/htmlcov/
+
+# tool caches
+.mypy_cache/
+.ruff_cache/
+
+# local file uploads
+/uploads/
+
+# misc
+.DS_Store
+Thumbs.db
+*.pem
+
+# debug
+*.log
+
+# env files (can opt-in for committing if needed)
+.env*
+!.env.example
