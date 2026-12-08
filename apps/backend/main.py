@@ -1,19 +1,20 @@
-from fastapi import Depends, FastAPI
-from sqlalchemy import func, select
-from sqlalchemy.orm import Session
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from core.config import settings
+from router import chat
 
-from db import get_db
-from models import User
+app = FastAPI(title="Remember What? API")
 
-app = FastAPI()
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[settings.frontend_origin],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+app.include_router(chat.router)
 
 
 @app.get("/health")
 def health():
     return {"status": "ok"}
-
-
-@app.get("/db-check")
-def db_check(db: Session = Depends(get_db)):
-    count = db.scalar(select(func.count()).select_from(User))
-    return {"users": count}

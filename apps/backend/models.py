@@ -17,7 +17,7 @@ from sqlalchemy import (
 from sqlalchemy.dialects.postgresql import ARRAY, UUID
 from sqlalchemy.orm import Mapped, mapped_column
 
-from db import Base
+from core.database import Base
 
 
 class User(Base):
@@ -77,7 +77,7 @@ class Embedding(Base):
     embedding = mapped_column(Vector(1536))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
-
+    
 class Message(Base):
     __tablename__ = "messages"
 
